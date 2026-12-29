@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "airflow-provider-skip-the-rest"
+version = "0.1.0"
+description = "Apache Airflow provider for Skip The Rest: read what online software costs for your number of people, each price with the maker's page, and wait for a price to move."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Skip The Rest" }]
+keywords = ["airflow", "apache-airflow", "airflow-provider", "Skip The Rest", "software pricing", "SaaS spend"]
+classifiers = [
+    "Environment :: Plugins",
+    "Framework :: Apache Airflow",
+    "Framework :: Apache Airflow :: Provider",
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Developers",
+    "Topic :: Office/Business",
+]
+dependencies = ["apache-airflow>=2.10", "requests>=2.31"]
+
+[project.urls]
+Homepage = "https://skiptherest.com"
+Documentation = "https://skiptherest.com/api"
+Source = "https://github.com/LaunchYay/airflow-provider-skip-the-rest"
+Issues = "https://github.com/LaunchYay/airflow-provider-skip-the-rest/issues"
+
+[project.entry-points.apache_airflow_provider]
+provider_info = "skip_the_rest_provider.__init__:get_provider_info"
+
+[tool.hatch.build.targets.wheel]
+packages = ["skip_the_rest_provider"]
+
+[tool.hatch.build.targets.sdist]
+include = ["skip_the_rest_provider", "tests", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+markers = ["live: asks the real server"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
