@@ -16,7 +16,7 @@ It covers the kinds of software on [this page](https://skiptherest.com/kinds): b
 ## Install
 
 ```bash
-pip install airflow-provider-skip-the-rest
+pip install git+https://github.com/LaunchYay/airflow-provider-skip-the-rest.git
 ```
 
 For Airflow 2.10 and later, and 3.x.
