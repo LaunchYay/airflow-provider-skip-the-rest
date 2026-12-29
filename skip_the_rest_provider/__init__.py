@@ -1,4 +1,4 @@
-"""Apache Airflow provider for Skip The Rest: what online software costs for your number of people."""
+"""Apache Airflow provider for Skip The Rest: what online software costs for your people."""
 
 __version__ = "0.1.0"
 
